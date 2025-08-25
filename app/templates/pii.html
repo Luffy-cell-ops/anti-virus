@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Data Leak Checker</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <script>
+    async function runScan(e){
+      e.preventDefault();
+      const form = e.target;
+      const fd = new FormData(form);
+      const res = await fetch('/pii', { method: 'POST', body: fd });
+      const data = await res.json();
+      document.getElementById('results').textContent = JSON.stringify(data.findings, null, 2);
+    }
+  </script>
+</head>
+<body class="hospital">
+  <header class="navbar"><a href="/">← Back</a><div class="brand">Data Leak Checker</div></header>
+  <main class="container">
+    <section class="panel">
+      <h2>Scan Text</h2>
+      <form onsubmit="runScan(event)">
+        <textarea name="text" rows="8" placeholder="Paste text here..."></textarea>
+        <button type="submit">Scan</button>
+      </form>
+    </section>
+    <section class="panel">
+      <h2>Scan File</h2>
+      <form onsubmit="runScan(event)">
+        <input type="file" name="file" />
+        <button type="submit">Scan</button>
+      </form>
+    </section>
+    <section class="panel">
+      <h2>Results</h2>
+      <pre id="results"></pre>
+    </section>
+  </main>
+</body>
+</html>
+

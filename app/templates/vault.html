@@ -1,0 +1,67 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Password Vault</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <script>
+    async function listEntries(){
+      const form = document.getElementById('listform');
+      const res = await fetch('/vault/list', { method: 'POST', body: new FormData(form) });
+      const data = await res.json();
+      const tbody = document.getElementById('tbody');
+      tbody.innerHTML='';
+      for (const e of data.entries) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${e.name}</td><td>${e.username}</td><td>${e.password}</td>`;
+        tbody.appendChild(tr);
+      }
+    }
+  </script>
+</head>
+<body class="hospital">
+  <header class="navbar"><a href="/">← Back</a><div class="brand">Password Vault</div></header>
+  <main class="container">
+    {% if not vault_exists %}
+    <section class="panel">
+      <h2>Create Vault</h2>
+      <form method="post" action="/vault/create">
+        <input name="master_password" type="password" placeholder="Master Password" required />
+        <button type="submit">Create</button>
+      </form>
+    </section>
+    {% endif %}
+
+    <section class="panel">
+      <h2>Add Entry</h2>
+      <form method="post" action="/vault/add">
+        <input name="master_password" type="password" placeholder="Master Password" required />
+        <input name="name" placeholder="Site/App" required />
+        <input name="username" placeholder="Username" />
+        <input name="password" placeholder="Password" />
+        <button type="submit">Add</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Delete Entry</h2>
+      <form method="post" action="/vault/delete">
+        <input name="master_password" type="password" placeholder="Master Password" required />
+        <input name="name" placeholder="Site/App" required />
+        <button type="submit">Delete</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>List Entries</h2>
+      <form id="listform" onsubmit="event.preventDefault(); listEntries();">
+        <input name="master_password" type="password" placeholder="Master Password" required />
+        <button type="submit">List</button>
+      </form>
+      <table class="table"><thead><tr><th>Name</th><th>Username</th><th>Password</th></tr></thead><tbody id="tbody"></tbody></table>
+    </section>
+  </main>
+</body>
+</html>
+

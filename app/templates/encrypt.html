@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Encrypt / Decrypt</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body class="hospital">
+  <header class="navbar"><a href="/">← Back</a><div class="brand">Encryption</div></header>
+  <main class="container">
+    <section class="panel">
+      <h2>Encrypt a file</h2>
+      <form method="post" action="/encrypt" enctype="multipart/form-data">
+        <input type="password" name="password" placeholder="Password" required />
+        <input type="file" name="file" required />
+        <button type="submit">Encrypt & Download</button>
+      </form>
+    </section>
+    <section class="panel">
+      <h2>Decrypt a file</h2>
+      <form method="post" action="/decrypt" enctype="multipart/form-data">
+        <input type="password" name="password" placeholder="Password" required />
+        <input type="file" name="file" required />
+        <button type="submit">Decrypt & Download</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
+
