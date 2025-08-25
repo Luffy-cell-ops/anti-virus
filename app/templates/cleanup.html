@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cleanup</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <script>
+    async function run(){
+      const res = await fetch('/cleanup/run', { method: 'POST' });
+      const data = await res.json();
+      document.getElementById('out').textContent = JSON.stringify(data, null, 2);
+    }
+  </script>
+</head>
+<body class="hospital">
+  <header class="navbar"><a href="/">← Back</a><div class="brand">Cleanup</div></header>
+  <main class="container">
+    <section class="panel">
+      <h2>Disk Usage</h2>
+      <div>Total: {{ usage.total }} | Used: {{ usage.used }} ({{ usage.percent }}%) | Free: {{ usage.free }}</div>
+    </section>
+    <section class="panel">
+      <h2>Run Cleanup</h2>
+      <button onclick="run()">Clean temp & caches</button>
+      <pre id="out"></pre>
+    </section>
+  </main>
+</body>
+</html>
+

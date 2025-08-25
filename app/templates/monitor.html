@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Realtime Monitor</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <script>
+    async function refresh(){
+      const res = await fetch('/monitor/events');
+      const data = await res.json();
+      const tbody = document.getElementById('tbody');
+      tbody.innerHTML = '';
+      for (const ev of data.events) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${new Date(ev.timestamp*1000).toLocaleTimeString()}</td><td>${ev.type}</td><td>${ev.src_path}</td>`;
+        tbody.appendChild(tr);
+      }
+    }
+    async function start(){
+      const path = document.getElementById('path').value;
+      await fetch('/monitor/start', { method: 'POST', body: new URLSearchParams({ path }) });
+      setInterval(refresh, 1500);
+    }
+    async function stop(){ await fetch('/monitor/stop', { method: 'POST' }); }
+    window.onload = () => { setInterval(refresh, 2000); };
+  </script>
+</head>
+<body class="hospital">
+  <header class="navbar"><a href="/">← Back</a><div class="brand">Realtime Monitor</div></header>
+  <main class="container">
+    <section class="panel">
+      <input id="path" placeholder="Path to monitor" style="width:60%" value="/tmp" />
+      <button onclick="start()">Start</button>
+      <button onclick="stop()">Stop</button>
+    </section>
+    <section class="panel">
+      <table class="table">
+        <thead><tr><th>Time</th><th>Type</th><th>Path</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>
+

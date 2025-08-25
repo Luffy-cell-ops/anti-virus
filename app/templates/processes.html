@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Processes</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body class="hospital">
+  <header class="navbar"><a href="/">← Back</a><div class="brand">Processes</div></header>
+  <main class="container">
+    <table class="table">
+      <thead><tr><th>PID</th><th>Name</th><th>User</th><th>CPU%</th><th>RSS</th><th>Action</th></tr></thead>
+      <tbody>
+        {% for p in processes %}
+        <tr>
+          <td>{{ p.pid }}</td>
+          <td>{{ p.name }}</td>
+          <td>{{ p.user }}</td>
+          <td>{{ p.cpu }}</td>
+          <td>{{ p.rss }}</td>
+          <td>
+            <form method="post" action="/processes/terminate">
+              <input type="hidden" name="pid" value="{{ p.pid }}" />
+              <button type="submit">Terminate</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>
+
